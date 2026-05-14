@@ -12,30 +12,49 @@
         }
 
         :root {
-            --primary: #6e5494;
-            --primary-light: #8b73b5;
-            --primary-dark: #5a4580;
-            --secondary: #f0c674;
-            --bg-dark: #1a1a2e;
-            --bg-card: #16213e;
+            --primary: #6366f1;
+            --primary-light: #818cf8;
+            --primary-dark: #4f46e5;
+            --secondary: #f59e0b;
+            --accent: #10b981;
+            --bg-dark: #0f0f23;
+            --bg-card: #1a1a2e;
+            --bg-card-hover: #252540;
             --text-primary: #ffffff;
-            --text-secondary: #b8b8d0;
+            --text-secondary: #a0a0c0;
             --border-color: #2a2a4a;
-            --success: #4ecdc4;
-            --warning: #ffa726;
-            --danger: #ff6b6b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --purple-glow: rgba(99, 102, 241, 0.3);
         }
 
         body {
-            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
-            background: linear-gradient(135deg, var(--bg-dark) 0%, #0f0f1a 100%);
+            font-family: 'Inter', 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #1a1a3e 50%, #0f0f23 100%);
             color: var(--text-primary);
             line-height: 1.8;
             min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
         }
 
         ::-webkit-scrollbar {
-            width: 8px;
+            width: 10px;
         }
 
         ::-webkit-scrollbar-track {
@@ -43,8 +62,8 @@
         }
 
         ::-webkit-scrollbar-thumb {
-            background: var(--primary);
-            border-radius: 4px;
+            background: linear-gradient(180deg, var(--primary), var(--primary-dark));
+            border-radius: 5px;
         }
 
         ::selection {
@@ -54,16 +73,21 @@
 
         /* Header */
         header {
-            background: rgba(26, 26, 46, 0.95);
-            backdrop-filter: blur(10px);
+            background: rgba(15, 15, 35, 0.95);
+            backdrop-filter: blur(20px);
             border-bottom: 1px solid var(--border-color);
             position: sticky;
             top: 0;
-            z-index: 100;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            box-shadow: 0 4px 30px rgba(99, 102, 241, 0.2);
         }
 
         .header-content {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto;
             padding: 1.2rem 2rem;
             display: flex;
@@ -74,54 +98,120 @@
         .logo {
             display: flex;
             align-items: center;
-            gap: 0.8rem;
+            gap: 1rem;
         }
 
         .logo-icon {
-            font-size: 1.8rem;
+            font-size: 2rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
         }
 
         .logo-title {
-            font-size: 1.2rem;
-            font-weight: 600;
+            font-size: 1.3rem;
+            font-weight: 700;
             background: linear-gradient(90deg, var(--primary-light), var(--secondary));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
+        }
+
+        .header-badge {
+            padding: 0.4rem 1rem;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.3), rgba(16, 185, 129, 0.2));
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--primary-light);
         }
 
         /* Hero Section */
         .hero {
             text-align: center;
-            padding: 4rem 2rem;
-            background: linear-gradient(180deg, rgba(110, 84, 148, 0.1) 0%, transparent 100%);
+            padding: 5rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--purple-glow) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.8; }
         }
 
         .hero-title {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            background: linear-gradient(90deg, var(--primary-light), var(--secondary));
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1.2rem;
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--secondary) 50%, var(--accent) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
+            position: relative;
+            z-index: 1;
         }
 
         .hero-subtitle {
             color: var(--text-secondary);
-            font-size: 1.1rem;
-            max-width: 600px;
+            font-size: 1.2rem;
+            max-width: 700px;
             margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin-top: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-light);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 0.3rem;
         }
 
         /* Navigation */
         .nav-container {
-            background: rgba(22, 33, 62, 0.8);
+            background: rgba(26, 26, 46, 0.8);
+            backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 70px;
+            z-index: 999;
         }
 
         .nav-wrapper {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto;
             padding: 0.5rem 2rem;
         }
@@ -129,100 +219,176 @@
         .nav-links {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.5rem;
+            gap: 0.3rem;
             list-style: none;
+            justify-content: center;
         }
 
         .nav-links a {
-            padding: 0.5rem 1rem;
+            padding: 0.6rem 1.2rem;
             color: var(--text-secondary);
             text-decoration: none;
-            border-radius: 6px;
+            border-radius: 8px;
             font-size: 0.9rem;
+            font-weight: 500;
             transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: translateX(-50%);
+            transition: width 0.3s ease;
         }
 
         .nav-links a:hover {
-            background: var(--primary);
+            background: rgba(99, 102, 241, 0.2);
             color: white;
+            transform: translateY(-1px);
+        }
+
+        .nav-links a:hover::before {
+            width: 80%;
         }
 
         /* Main Content */
         .container {
-            max-width: 1200px;
+            max-width: 1000px;
             margin: 0 auto;
-            padding: 2rem;
+            padding: 3rem 2rem;
+            position: relative;
+            z-index: 1;
         }
 
         /* Cards */
         .card {
             background: var(--bg-card);
-            border-radius: 12px;
-            padding: 2rem;
+            border-radius: 16px;
+            padding: 2.5rem;
             margin-bottom: 2rem;
             border: 1px solid var(--border-color);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
         }
 
         .card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 40px rgba(110, 84, 148, 0.2);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 60px rgba(99, 102, 241, 0.15);
+            border-color: rgba(99, 102, 241, 0.3);
         }
 
         /* Headings */
         h1 {
-            font-size: 2rem;
+            font-size: 2.2rem;
             margin-bottom: 1.5rem;
-            padding-bottom: 0.5rem;
+            padding-bottom: 0.7rem;
             border-bottom: 2px solid var(--primary);
+            background: linear-gradient(90deg, var(--primary-light), var(--text-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         h2 {
-            font-size: 1.5rem;
-            margin-bottom: 1.2rem;
+            font-size: 1.6rem;
+            margin-bottom: 1.5rem;
             color: var(--primary-light);
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 30px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1.2rem;
+            color: var(--text-primary);
             display: flex;
             align-items: center;
             gap: 0.5rem;
         }
 
-        h3 {
-            font-size: 1.2rem;
-            margin-bottom: 1rem;
-            color: var(--text-primary);
-        }
-
         /* Lists */
         ul, ol {
-            padding-left: 1.5rem;
-            margin-bottom: 1rem;
+            padding-left: 1.8rem;
+            margin-bottom: 1.2rem;
         }
 
         li {
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.6rem;
             color: var(--text-secondary);
+            position: relative;
         }
 
         li::marker {
             color: var(--primary);
+            font-size: 1.2rem;
         }
 
         /* Code Blocks */
         pre {
-            background: #0d0d1a;
-            border-radius: 8px;
-            padding: 1.2rem;
+            background: linear-gradient(135deg, #0d0d1a 0%, #1a1a2e 100%);
+            border-radius: 12px;
+            padding: 1.5rem;
             overflow-x: auto;
-            margin: 1rem 0;
+            margin: 1.2rem 0;
             border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        pre::before {
+            content: '';
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--danger);
+            box-shadow: 20px 0 var(--warning), 40px 0 var(--success);
         }
 
         code {
-            font-family: 'Fira Code', 'Consolas', monospace;
-            font-size: 0.9rem;
-            background: rgba(110, 84, 148, 0.2);
-            padding: 0.2rem 0.4rem;
-            border-radius: 4px;
+            font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+            font-size: 0.95rem;
+            background: rgba(99, 102, 241, 0.15);
+            padding: 0.3rem 0.5rem;
+            border-radius: 6px;
             color: var(--secondary);
         }
 
@@ -236,107 +402,270 @@
         table {
             width: 100%;
             border-collapse: collapse;
-            margin: 1rem 0;
-            border-radius: 8px;
+            margin: 1.5rem 0;
+            border-radius: 12px;
             overflow: hidden;
+            background: rgba(0, 0, 0, 0.2);
         }
 
         th, td {
-            padding: 0.8rem 1rem;
+            padding: 1rem 1.2rem;
             text-align: left;
             border-bottom: 1px solid var(--border-color);
         }
 
         th {
-            background: rgba(110, 84, 148, 0.2);
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(16, 185, 129, 0.1));
             font-weight: 600;
             color: var(--primary-light);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
         }
 
         tr:hover {
-            background: rgba(110, 84, 148, 0.1);
+            background: rgba(99, 102, 241, 0.1);
+            transform: translateX(2px);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
         }
 
         /* Badges */
         .badge {
-            display: inline-block;
-            padding: 0.25rem 0.75rem;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.35rem 0.85rem;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .badge:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
         }
 
         .badge-primary {
-            background: rgba(110, 84, 148, 0.3);
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.3), rgba(99, 102, 241, 0.1));
             color: var(--primary-light);
+            border: 1px solid rgba(99, 102, 241, 0.3);
         }
 
         .badge-success {
-            background: rgba(78, 205, 196, 0.2);
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.3), rgba(16, 185, 129, 0.1));
             color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.3);
         }
 
         .badge-warning {
-            background: rgba(255, 167, 38, 0.2);
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.3), rgba(245, 158, 11, 0.1));
             color: var(--warning);
+            border: 1px solid rgba(245, 158, 11, 0.3);
         }
 
         .badge-danger {
-            background: rgba(255, 107, 107, 0.2);
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.3), rgba(239, 68, 68, 0.1));
             color: var(--danger);
+            border: 1px solid rgba(239, 68, 68, 0.3);
         }
 
         /* Tips Box */
         .tip-box {
-            background: linear-gradient(135deg, rgba(110, 84, 148, 0.15) 0%, rgba(78, 205, 196, 0.1) 100%);
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(16, 185, 129, 0.1) 100%);
             border-left: 4px solid var(--primary);
-            padding: 1rem 1.5rem;
-            border-radius: 0 8px 8px 0;
-            margin: 1rem 0;
+            padding: 1.5rem;
+            border-radius: 0 12px 12px 0;
+            margin: 1.5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tip-box::before {
+            content: '💡';
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 2rem;
+            opacity: 0.2;
         }
 
         .tip-box p {
             color: var(--text-secondary);
             margin: 0;
+            position: relative;
+            z-index: 1;
         }
 
         /* Checklist */
         .checklist {
             display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            margin-bottom: 0.5rem;
+            align-items: flex-start;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+            padding: 0.8rem 0;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .checklist:last-child {
+            border-bottom: none;
         }
 
         .check-icon {
-            width: 20px;
-            height: 20px;
-            background: var(--success);
-            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, var(--success), #059669);
+            border-radius: 6px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.7rem;
+            font-size: 0.8rem;
             color: white;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+        }
+
+        .checklist-text {
+            color: var(--text-secondary);
+        }
+
+        /* Button */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--primary);
+            color: var(--primary-light);
         }
 
         /* Footer */
         footer {
             background: var(--bg-card);
             border-top: 1px solid var(--border-color);
-            padding: 2rem;
-            margin-top: 4rem;
+            padding: 3rem;
+            margin-top: 5rem;
             text-align: center;
+            position: relative;
+            z-index: 1;
         }
 
         footer p {
             color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        footer .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        footer .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
             font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        footer .footer-links a:hover {
+            color: var(--primary-light);
+        }
+
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.5);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--border-color);
+            z-index: 1001;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            width: 0%;
+            transition: width 0.1s ease;
         }
 
         /* Responsive */
         @media (max-width: 768px) {
             .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .hero-stats {
+                gap: 2rem;
+            }
+
+            .stat-number {
                 font-size: 1.8rem;
             }
 
@@ -345,29 +674,73 @@
             }
 
             .nav-links a {
-                padding: 0.4rem 0.8rem;
-                font-size: 0.85rem;
+                padding: 0.5rem 0.8rem;
+                font-size: 0.8rem;
             }
 
             .header-content {
                 padding: 1rem;
             }
+
+            h2 {
+                font-size: 1.3rem;
+            }
+
+            h3 {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding-bottom: 0.5rem;
+            }
+
+            .nav-links a {
+                flex-shrink: 0;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
         }
     </style>
 </head>
 <body>
+    <div class="progress-bar">
+        <div class="progress-bar-fill"></div>
+    </div>
+
     <header>
         <div class="header-content">
             <div class="logo">
                 <span class="logo-icon">📚</span>
                 <span class="logo-title">Git 教程</span>
             </div>
+            <span class="header-badge">完整指南</span>
         </div>
     </header>
 
     <div class="hero">
         <h1 class="hero-title">Git 完整教程</h1>
         <p class="hero-subtitle">由浅入深，系统掌握版本管理技能</p>
+        <div class="hero-stats">
+            <div class="stat-item">
+                <div class="stat-number">8</div>
+                <div class="stat-label">章节内容</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">命令示例</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">10</div>
+                <div class="stat-label">最佳实践</div>
+            </div>
+        </div>
     </div>
 
     <div class="nav-container">
@@ -390,28 +763,28 @@
         <div class="card" id="chapter1">
             <h2>🌱 第一章：Git 基础概念</h2>
             
-            <h3>1.1 什么是 Git？</h3>
-            <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+            <h3>🎯 什么是 Git？</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
                 Git 是一个<strong style="color: var(--primary-light);">分布式版本控制系统</strong>，可以：
             </p>
             <div class="checklist">
                 <span class="check-icon">✓</span>
-                <span>记录代码的每一次修改</span>
+                <span class="checklist-text">记录代码的每一次修改</span>
             </div>
             <div class="checklist">
                 <span class="check-icon">✓</span>
-                <span>回溯到任意历史版本</span>
+                <span class="checklist-text">回溯到任意历史版本</span>
             </div>
             <div class="checklist">
                 <span class="check-icon">✓</span>
-                <span>支持多人协作开发</span>
+                <span class="checklist-text">支持多人协作开发</span>
             </div>
             <div class="checklist">
                 <span class="check-icon">✓</span>
-                <span>离线工作，本地即可完成大部分操作</span>
+                <span class="checklist-text">离线工作，本地即可完成大部分操作</span>
             </div>
 
-            <h3>1.2 Git 的三个区域</h3>
+            <h3>📦 Git 的三个区域</h3>
             <pre><code>工作区（Working Directory）
     ↓ git add
 暂存区（Staging Area）
@@ -452,18 +825,18 @@
         <div class="card" id="chapter2">
             <h2>🚀 第二章：首次设置</h2>
             
-            <h3>2.1 配置用户信息（必须）</h3>
+            <h3>🔧 配置用户信息（必须）</h3>
             <pre><code>git config --global user.name "你的名字"
 git config --global user.email "你的邮箱"</code></pre>
 
-            <h3>2.2 设置默认分支名</h3>
+            <h3>⚙️ 设置默认分支名</h3>
             <pre><code>git config --global init.defaultBranch main</code></pre>
 
-            <h3>2.3 查看配置</h3>
+            <h3>📋 查看配置</h3>
             <pre><code>git config --list</code></pre>
 
             <div class="tip-box">
-                <p><strong style="color: var(--primary-light);">💡 提示：</strong>这些配置只需要设置一次，会保存在用户目录下的 <code>.gitconfig</code> 文件中。</p>
+                <p><strong style="color: var(--primary-light);">提示：</strong>这些配置只需要设置一次，会保存在用户目录下的 <code>.gitconfig</code> 文件中。</p>
             </div>
         </div>
 
@@ -471,14 +844,14 @@ git config --global user.email "你的邮箱"</code></pre>
         <div class="card" id="chapter3">
             <h2>📝 第三章：基本操作流程</h2>
             
-            <h3>3.1 创建仓库</h3>
+            <h3>📁 创建仓库</h3>
             <pre><code># 初始化新仓库
 git init
 
 # 克隆远程仓库
 git clone https://github.com/用户名/仓库名.git</code></pre>
 
-            <h3>3.2 工作流程</h3>
+            <h3>🔄 工作流程</h3>
             <pre><code># 1. 修改文件（在工作区编辑）
 
 # 2. 查看更改
@@ -494,11 +867,11 @@ git commit -m "提交信息"
 # 5. 推送到远程（可选）
 git push origin main</code></pre>
 
-            <h3>3.3 跳过暂存直接提交</h3>
+            <h3>⚡ 跳过暂存直接提交</h3>
             <pre><code>git commit -a -m "提交信息"</code></pre>
 
             <div class="tip-box">
-                <p><strong style="color: var(--primary-light);">💡 提示：</strong><code>-a</code> 参数会自动暂存所有已跟踪文件的修改，但不包括新增文件。</p>
+                <p><strong style="color: var(--primary-light);">提示：</strong><code>-a</code> 参数会自动暂存所有已跟踪文件的修改，但不包括新增文件。</p>
             </div>
         </div>
 
@@ -506,7 +879,7 @@ git push origin main</code></pre>
         <div class="card" id="chapter4">
             <h2>🔍 第四章：版本管理</h2>
             
-            <h3>4.1 查看历史记录</h3>
+            <h3>📜 查看历史记录</h3>
             <pre><code># 简洁视图
 git log --oneline
 
@@ -516,10 +889,10 @@ git log
 # 图形化视图
 git log --graph --oneline --decorate</code></pre>
 
-            <h3>4.2 查看某次提交</h3>
+            <h3>👁️ 查看某次提交</h3>
             <pre><code>git show &lt;提交ID&gt;</code></pre>
 
-            <h3>4.3 回溯到历史版本</h3>
+            <h3>⏪ 回溯到历史版本</h3>
             <p style="color: var(--text-secondary); margin-bottom: 1rem;"><strong style="color: var(--warning);">方式一：查看（只读模式）</strong></p>
             <pre><code>git checkout &lt;提交ID&gt;
 # 查看完后回到最新版本
@@ -530,7 +903,7 @@ git checkout main</code></pre>
 git reset --soft &lt;提交ID&gt;    # 保留更改在暂存区
 git reset --mixed &lt;提交ID&gt;   # 保留更改在工作区（默认）</code></pre>
 
-            <h3>4.4 对比版本差异</h3>
+            <h3>🔄 对比版本差异</h3>
             <pre><code>git diff &lt;旧版本ID&gt; &lt;新版本ID&gt;</code></pre>
         </div>
 
@@ -538,14 +911,14 @@ git reset --mixed &lt;提交ID&gt;   # 保留更改在工作区（默认）</cod
         <div class="card" id="chapter5">
             <h2>🌿 第五章：分支操作</h2>
             
-            <h3>5.1 分支的作用</h3>
+            <h3>🎯 分支的作用</h3>
             <ul>
                 <li><strong style="color: var(--primary-light);">隔离开发</strong>：不同功能在独立分支开发</li>
                 <li><strong style="color: var(--primary-light);">多人协作</strong>：每个人在自己的分支工作</li>
                 <li><strong style="color: var(--primary-light);">实验性开发</strong>：大胆尝试新想法</li>
             </ul>
 
-            <h3>5.2 分支操作命令</h3>
+            <h3>⚙️ 分支操作命令</h3>
             <pre><code># 查看分支
 git branch
 
@@ -562,7 +935,7 @@ git merge feature/功能名
 # 删除分支
 git branch -d 分支名</code></pre>
 
-            <h3>5.3 常用分支命名规范</h3>
+            <h3>📛 常用分支命名规范</h3>
             <table>
                 <thead>
                     <tr>
@@ -600,14 +973,14 @@ git branch -d 分支名</code></pre>
         <div class="card" id="chapter6">
             <h2>🖥️ 第六章：Trae IDE 操作指南</h2>
             
-            <h3>6.1 源代码管理面板</h3>
+            <h3>📱 源代码管理面板</h3>
             <ol>
                 <li>点击左侧「源代码管理」图标（或按 <code>Ctrl+Shift+G</code>）</li>
                 <li><strong style="color: var(--success);">更改</strong>：查看和暂存文件</li>
                 <li><strong style="color: var(--success);">图形</strong>：查看提交历史和分支</li>
             </ol>
 
-            <h3>6.2 常用操作</h3>
+            <h3>🎯 常用操作</h3>
             <table>
                 <thead>
                     <tr>
@@ -639,7 +1012,7 @@ git branch -d 分支名</code></pre>
                 </tbody>
             </table>
 
-            <h3>6.3 提交流程</h3>
+            <h3>📝 提交流程</h3>
             <ol>
                 <li>在「更改」区域查看修改</li>
                 <li>勾选要提交的文件</li>
@@ -652,7 +1025,7 @@ git branch -d 分支名</code></pre>
         <div class="card" id="chapter7">
             <h2>⚠️ 第七章：常见问题与注意事项</h2>
             
-            <h3>7.1 分离头指针状态</h3>
+            <h3>💡 分离头指针状态</h3>
             <div class="tip-box">
                 <p>当你看到「签出(已分离)」时：</p>
                 <ul style="margin-top: 0.5rem;">
@@ -662,7 +1035,7 @@ git branch -d 分支名</code></pre>
                 </ul>
             </div>
 
-            <h3>7.2 冲突处理</h3>
+            <h3>🔧 冲突处理</h3>
             <p style="color: var(--text-secondary); margin-bottom: 1rem;">当合并分支时遇到冲突：</p>
             <ol>
                 <li>打开冲突文件</li>
@@ -670,13 +1043,13 @@ git branch -d 分支名</code></pre>
                 <li>重新提交</li>
             </ol>
 
-            <h3>7.3 提交信息规范</h3>
+            <h3>📝 提交信息规范</h3>
             <pre><code>类型: 简短描述
 
 详细说明（可选）</code></pre>
             
             <p style="color: var(--text-secondary); margin-bottom: 1rem;">类型说明：</p>
-            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+            <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
                 <span class="badge badge-success">feat：新功能</span>
                 <span class="badge badge-warning">fix：修复 bug</span>
                 <span class="badge badge-primary">chore：日常维护</span>
@@ -689,10 +1062,10 @@ git branch -d 分支名</code></pre>
         <div class="card" id="chapter8">
             <h2>🎯 第八章：最佳实践</h2>
             
-            <h3>8.1 个人项目流程</h3>
+            <h3>👤 个人项目流程</h3>
             <pre><code>main → 创建功能分支 → 开发 → 测试 → 合并 → 删除分支</code></pre>
 
-            <h3>8.2 团队协作流程</h3>
+            <h3>👥 团队协作流程</h3>
             <pre><code>main（稳定）
   ↓
 develop（开发）
@@ -701,14 +1074,14 @@ feature/*（功能分支）
   ↓
 测试通过 → 合并到 develop → 发布到 main</code></pre>
 
-            <h3>8.3 提交频率</h3>
+            <h3>📊 提交频率</h3>
             <ul>
                 <li>每次完成一个小功能或修复就提交</li>
                 <li>提交信息清晰明了</li>
                 <li>避免一次性提交大量无关更改</li>
             </ul>
 
-            <h3>8.4 常用命令速查表</h3>
+            <h3>⚡ 常用命令速查表</h3>
             <table>
                 <thead>
                     <tr>
@@ -764,36 +1137,46 @@ feature/*（功能分支）
         <!-- Summary -->
         <div class="card">
             <h2>🎉 总结</h2>
-            <p style="color: var(--text-secondary); margin-bottom: 1rem;">Git 的核心价值在于：</p>
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Git 的核心价值在于：</p>
             <div class="checklist">
                 <span class="check-icon">✓</span>
-                <span><strong style="color: var(--primary-light);">版本追溯</strong>：随时回到任意历史版本</span>
+                <span class="checklist-text"><strong style="color: var(--primary-light);">版本追溯</strong>：随时回到任意历史版本</span>
             </div>
             <div class="checklist">
                 <span class="check-icon">✓</span>
-                <span><strong style="color: var(--primary-light);">分支管理</strong>：隔离开发，避免冲突</span>
+                <span class="checklist-text"><strong style="color: var(--primary-light);">分支管理</strong>：隔离开发，避免冲突</span>
             </div>
             <div class="checklist">
                 <span class="check-icon">✓</span>
-                <span><strong style="color: var(--primary-light);">协作支持</strong>：多人同时开发同一项目</span>
+                <span class="checklist-text"><strong style="color: var(--primary-light);">协作支持</strong>：多人同时开发同一项目</span>
             </div>
             <div class="checklist">
                 <span class="check-icon">✓</span>
-                <span><strong style="color: var(--primary-light);">数据安全</strong>：本地和远程双重备份</span>
+                <span class="checklist-text"><strong style="color: var(--primary-light);">数据安全</strong>：本地和远程双重备份</span>
             </div>
-            <p style="color: var(--text-secondary); margin-top: 1.5rem;">
+            <p style="color: var(--text-secondary); margin-top: 2rem;">
                 通过 Trae IDE 的 GUI 界面，你可以轻松完成大部分操作，无需记忆复杂命令。建议从简单的提交开始，逐步学习分支和合并操作。
             </p>
-            <p style="color: var(--secondary); font-weight: 600; margin-top: 1rem; font-size: 1.1rem;">
+            <p style="color: var(--secondary); font-weight: 600; margin-top: 1.5rem; font-size: 1.2rem;">
                 现在你已经掌握了 Git 的核心知识，可以开始管理你的代码版本了！🚀
             </p>
+            <div style="margin-top: 2rem;">
+                <button class="btn">开始学习 →</button>
+            </div>
         </div>
     </main>
 
     <footer>
         <p>Git 完整教程 - 由浅入深</p>
-        <p style="font-size: 0.8rem; margin-top: 0.5rem;">使用 Trae AI 生成</p>
+        <div class="footer-links">
+            <a href="#chapter1">基础概念</a>
+            <a href="#chapter5">分支操作</a>
+            <a href="#chapter8">最佳实践</a>
+        </div>
+        <p style="font-size: 0.85rem; margin-top: 1rem; opacity: 0.6;">使用 Trae AI 生成</p>
     </footer>
+
+    <div class="back-to-top" onclick="scrollToTop()">↑</div>
 
     <script>
         // Smooth scroll for navigation
@@ -808,15 +1191,60 @@ feature/*（功能分支）
             });
         });
 
-        // Add hover animation to cards
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Progress bar
+        window.addEventListener('scroll', function() {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            document.querySelector('.progress-bar-fill').style.width = scrollPercent + '%';
+        });
+
+        // Back to top button
+        const backToTopBtn = document.querySelector('.back-to-top');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        });
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Card hover animation
         const cards = document.querySelectorAll('.card');
         cards.forEach(card => {
             card.addEventListener('mouseenter', () => {
-                card.style.transform = 'translateY(-4px)';
+                card.style.transform = 'translateY(-6px)';
             });
             card.addEventListener('mouseleave', () => {
                 card.style.transform = 'translateY(0)';
             });
+        });
+
+        // Add animation to hero stats
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        }, { threshold: 0.3 });
+
+        document.querySelectorAll('.stat-item').forEach(item => {
+            observer.observe(item);
         });
     </script>
 </body>
