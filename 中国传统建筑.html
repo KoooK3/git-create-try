@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中国传统建筑艺术</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap');
+
+        :root {
+            --crimson: #c21807;
+            --gold: #d4af37;
+            --jade: #00a651;
+            --ink: #2c2c2c;
+            --cream: #f5f5dc;
+            --sepia: #704214;
+            --azure: #1e90ff;
+            --paper: #faf0e6;
+            --bamboo: #6b8e23;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Serif SC', 'SimSun', serif;
+            background: linear-gradient(135deg, var(--paper) 0%, #fffaf0 100%);
+            color: var(--ink);
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        /* 宣纸纹理背景 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* 古风边框装饰 */
+        .ancient-border {
+            position: relative;
+            border: 2px solid var(--sepia);
+            padding: 2rem;
+            background: var(--paper);
+        }
+
+        .ancient-border::before,
+        .ancient-border::after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border: 3px solid var(--crimson);
+        }
+
+        .ancient-border::before {
+            top: -3px;
+            left: -3px;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .ancient-border::after {
+            bottom: -3px;
+            right: -3px;
+            border-left: none;
+            border-top: none;
+        }
+
+        /* 顶部导航 */
+        header {
+            background: linear-gradient(180deg, var(--crimson) 0%, #8b0000 100%);
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 20px rgba(194, 24, 7, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .logo-title {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 1.8rem;
+            color: var(--gold);
+            letter-spacing: 4px;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        nav a {
+            color: var(--cream);
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.3rem 0;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero 区域 */
+        .hero {
+            position: relative;
+            height: 70vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.6)),
+                        url('https://images.unsplash.com/photo-1511730063243-d4288990213c?w=1920&h=1080&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 50px,
+                rgba(194, 24, 7, 0.03) 50px,
+                rgba(194, 24, 7, 0.03) 51px
+            );
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: var(--cream);
+        }
+
+        .hero-title {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            letter-spacing: 8px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            letter-spacing: 3px;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--cream);
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* 主内容区 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 装饰性分隔线 */
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin: 4rem 0;
+        }
+
+        .divider-line {
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--sepia), transparent);
+        }
+
+        .divider-icon {
+            font-size: 1.5rem;
+            color: var(--crimson);
+        }
+
+        /* 建筑卡片 */
+        .building-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .building-card {
+            background: var(--paper);
+            border: 1px solid var(--sepia);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(44, 44, 44, 0.1);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .building-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(44, 44, 44, 0.15);
+        }
+
+        .building-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--crimson), var(--gold), var(--jade));
+        }
+
+        .building-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .building-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .building-card:hover .building-image img {
+            transform: scale(1.05);
+        }
+
+        .building-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+            padding: 1rem;
+        }
+
+        .building-tag {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: rgba(194, 24, 7, 0.9);
+            color: var(--cream);
+            font-size: 0.8rem;
+            border-radius: 4px;
+        }
+
+        .building-info {
+            padding: 1.5rem;
+        }
+
+        .building-name {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 1.5rem;
+            color: var(--ink);
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+
+        .building-location {
+            color: var(--sepia);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .building-desc {
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* 特色介绍 */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            background: var(--paper);
+            border: 1px solid var(--sepia);
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .feature-card:hover {
+            background: var(--cream);
+            transform: translateY(-5px);
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 3px;
+            background: var(--crimson);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--crimson);
+        }
+
+        .feature-title {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: var(--ink);
+        }
+
+        .feature-desc {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* 建筑类型 */
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .category-btn {
+            padding: 0.6rem 1.5rem;
+            border: 1px solid var(--sepia);
+            background: transparent;
+            color: var(--ink);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Noto Serif SC', serif;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background: var(--crimson);
+            color: var(--cream);
+            border-color: var(--crimson);
+        }
+
+        /* 页脚 */
+        footer {
+            background: linear-gradient(180deg, var(--ink) 0%, #1a1a1a 100%);
+            padding: 3rem;
+            margin-top: 4rem;
+            text-align: center;
+            color: var(--cream);
+        }
+
+        .footer-logo {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            letter-spacing: 4px;
+        }
+
+        .footer-desc {
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* 返回顶部按钮 */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--crimson);
+            color: var(--cream);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(194, 24, 7, 0.3);
+        }
+
+        .back-to-top:hover {
+            background: #8b0000;
+            transform: translateY(-3px);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+
+            .nav-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .building-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-content">
+            <div class="logo">
+                <span class="logo-icon">🏮</span>
+                <span class="logo-title">古韵中华</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">首页</a></li>
+                    <li><a href="#architecture">建筑艺术</a></li>
+                    <li><a href="#features">特色</a></li>
+                    <li><a href="#types">类型</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">中国传统建筑</h1>
+            <p class="hero-subtitle">千年智慧 · 匠心传承</p>
+        </div>
+        <div class="hero-scroll">⬇</div>
+    </section>
+
+    <main class="container">
+        <div class="divider">
+            <div class="divider-line"></div>
+            <span class="divider-icon">🎑</span>
+            <div class="divider-line"></div>
+        </div>
+
+        <!-- 建筑特色 -->
+        <section id="features" class="ancient-border" style="margin-bottom: 3rem;">
+            <h2 style="text-align: center; font-family: 'Ma Shan Zheng', cursive; font-size: 2rem; color: var(--crimson); margin-bottom: 2rem; letter-spacing: 4px;">建筑特色</h2>
+            <div class="features">
+                <div class="feature-card">
+                    <span class="feature-icon">🏛️</span>
+                    <div class="feature-title">飞檐翘角</div>
+                    <div class="feature-desc">轻盈灵动的曲线，展现建筑的飘逸之美，兼具实用与装饰功能</div>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">🧱</span>
+                    <div class="feature-title">木构精巧</div>
+                    <div class="feature-desc">榫卯结构，不用一钉一铆，展现古人智慧与工艺</div>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">🎨</span>
+                    <div class="feature-title">彩绘装饰</div>
+                    <div class="feature-desc">绚丽多彩的壁画与雕刻，讲述历史与传说</div>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">🏯</span>
+                    <div class="feature-title">庭院布局</div>
+                    <div class="feature-desc">讲究对称与层次，营造天人合一的居住环境</div>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider">
+            <div class="divider-line"></div>
+            <span class="divider-icon">🏯</span>
+            <div class="divider-line"></div>
+        </div>
+
+        <!-- 建筑类型 -->
+        <section id="types" style="margin-bottom: 3rem;">
+            <h2 style="text-align: center; font-family: 'Ma Shan Zheng', cursive; font-size: 2rem; color: var(--crimson); margin-bottom: 2rem; letter-spacing: 4px;">建筑类型</h2>
+            <div class="categories">
+                <button class="category-btn active">全部</button>
+                <button class="category-btn">宫殿</button>
+                <button class="category-btn">园林</button>
+                <button class="category-btn">庙宇</button>
+                <button class="category-btn">民居</button>
+            </div>
+        </section>
+
+        <!-- 建筑展示 -->
+        <section id="architecture">
+            <h2 style="text-align: center; font-family: 'Ma Shan Zheng', cursive; font-size: 2rem; color: var(--crimson); margin-bottom: 2rem; letter-spacing: 4px;">经典建筑</h2>
+            <div class="building-grid">
+                <div class="building-card">
+                    <div class="building-image">
+                        <img src="https://images.unsplash.com/photo-1511730063243-d4288990213c?w=600&h=400&fit=crop" alt="故宫">
+                        <div class="building-overlay">
+                            <span class="building-tag">宫殿</span>
+                        </div>
+                    </div>
+                    <div class="building-info">
+                        <h3 class="building-name">故宫</h3>
+                        <p class="building-location">北京 · 明清两代皇家宫殿</p>
+                        <p class="building-desc">世界上现存规模最大、保存最为完整的木质结构古建筑群，红墙黄瓦，金碧辉煌。</p>
+                    </div>
+                </div>
+
+                <div class="building-card">
+                    <div class="building-image">
+                        <img src="https://images.unsplash.com/photo-1543382762-15dd3a04696d?w=600&h=400&fit=crop" alt="苏州园林">
+                        <div class="building-overlay">
+                            <span class="building-tag">园林</span>
+                        </div>
+                    </div>
+                    <div class="building-info">
+                        <h3 class="building-name">苏州园林</h3>
+                        <p class="building-location">江苏苏州 · 江南园林代表</p>
+                        <p class="building-desc">以小巧玲珑、曲折有致著称，移步换景，咫尺之间再造乾坤。</p>
+                    </div>
+                </div>
+
+                <div class="building-card">
+                    <div class="building-image">
+                        <img src="https://images.unsplash.com/photo-1528334775424-74e7e29d0252?w=600&h=400&fit=crop" alt="天坛">
+                        <div class="building-overlay">
+                            <span class="building-tag">庙宇</span>
+                        </div>
+                    </div>
+                    <div class="building-info">
+                        <h3 class="building-name">天坛</h3>
+                        <p class="building-location">北京 · 明清祭天场所</p>
+                        <p class="building-desc">以蓝色琉璃瓦、圆形攒尖顶著称，是中国古代建筑艺术的巅峰之作。</p>
+                    </div>
+                </div>
+
+                <div class="building-card">
+                    <div class="building-image">
+                        <img src="https://images.unsplash.com/photo-1513407030348-c983a97b98d8?w=600&h=400&fit=crop" alt="四合院">
+                        <div class="building-overlay">
+                            <span class="building-tag">民居</span>
+                        </div>
+                    </div>
+                    <div class="building-info">
+                        <h3 class="building-name">四合院</h3>
+                        <p class="building-location">北京 · 传统民居代表</p>
+                        <p class="building-desc">方正对称的布局，体现中国传统家庭伦理与居住哲学。</p>
+                    </div>
+                </div>
+
+                <div class="building-card">
+                    <div class="building-image">
+                        <img src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=600&h=400&fit=crop" alt="岳阳楼">
+                        <div class="building-overlay">
+                            <span class="building-tag">楼阁</span>
+                        </div>
+                    </div>
+                    <div class="building-info">
+                        <h3 class="building-name">岳阳楼</h3>
+                        <p class="building-location">湖南岳阳 · 江南三大名楼</p>
+                        <p class="building-desc">因范仲淹《岳阳楼记》而闻名，登楼远眺，洞庭风光尽收眼底。</p>
+                    </div>
+                </div>
+
+                <div class="building-card">
+                    <div class="building-image">
+                        <img src="https://images.unsplash.com/photo-1534030216411-0b78b432687e?w=600&h=400&fit=crop" alt="福建土楼">
+                        <div class="building-overlay">
+                            <span class="building-tag">民居</span>
+                        </div>
+                    </div>
+                    <div class="building-info">
+                        <h3 class="building-name">福建土楼</h3>
+                        <p class="building-location">福建 · 客家传统建筑</p>
+                        <p class="building-desc">独特的圆形夯土建筑，集居住与防御于一体，被誉为"东方城堡"。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider">
+            <div class="divider-line"></div>
+            <span class="divider-icon">🌸</span>
+            <div class="divider-line"></div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-logo">古韵中华</div>
+        <p class="footer-desc">传承千年建筑智慧 · 品味东方美学精髓</p>
+    </footer>
+
+    <div class="back-to-top" onclick="scrollToTop()">↑</div>
+
+    <script>
+        // 返回顶部
+        const backToTopBtn = document.querySelector('.back-to-top');
+        window.addEventListener('scroll', function() {
+            backToTopBtn.classList.toggle('visible', window.scrollY > 300);
+        });
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 导航平滑滚动
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // 分类筛选
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const buildingCards = document.querySelectorAll('.building-card');
+
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const category = this.textContent;
+                buildingCards.forEach(card => {
+                    if (category === '全部' || card.querySelector('.building-tag').textContent === category) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
